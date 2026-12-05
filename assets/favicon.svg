@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="#EEEAE1"/>
+  <path d="M29 19 C25 15 15 16 11 23 C7 30 8 39 13 44 C17 49 25 49 29 45" fill="none" stroke="#24364A" stroke-width="4.7" stroke-linecap="round"/>
+  <!-- The stem and leaf share the same two junctions; the leaf IS the P bowl. -->
+  <path d="M37 49 Q37 34 37 17" fill="none" stroke="#47634F" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M37 17 C45 14 56 16 56 25 C56 34 45 37 37 34 Z" fill="#A6BCA0" stroke="#47634F" stroke-width="3.8" stroke-linejoin="round"/>
+</svg>
