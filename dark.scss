@@ -1,0 +1,21 @@
+/*-- scss:defaults --*/
+$web-font-path: false;
+$body-bg: #19211f;
+$body-color: #e9e5db;
+$primary: #a6bca0;
+$link-color: #94b7d8;
+$navbar-bg: #19211f;
+$navbar-fg: #e9e5db;
+$navbar-hl: #a6bca0;
+$footer-bg: #19211f;
+$footer-fg: #e9e5db;
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", sans-serif;
+$headings-font-family: Georgia, "Times New Roman", serif;
+$headings-font-weight: 400;
+/*-- scss:rules --*/
+:root {
+  --portfolio-green: #a6bca0;
+  --portfolio-walnut: #c49a76;
+  --portfolio-line: #46534b;
+  --portfolio-photo: #293b32;
+}

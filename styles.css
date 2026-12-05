@@ -1,1 +1,182 @@
-/* css styles */
+/* Shared layout. Color tokens live in light.scss and dark.scss. */
+.navbar { border-bottom: 2px solid var(--portfolio-line); }
+.navbar-brand { font-weight: 600; letter-spacing: -0.025em; }
+.navbar .nav-link { font-size: .94rem; }
+.nav-footer { border-top: 2px solid var(--portfolio-line); }
+.portfolio-home { box-sizing: border-box; width: 100%; max-width: 1060px; margin-inline: auto; padding: 0 1.25rem 3rem; }
+body:has(.portfolio-home) #title-block-header { display: none; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; gap: clamp(1.75rem, 3.5vw, 3.75rem); padding: clamp(3rem, 8vw, 7rem) 0 clamp(3rem, 7vw, 5rem); }
+.hero-copy { max-width: 37rem; }
+.hero h1 { font-size: clamp(2.7rem, 5.8vw, 5rem); line-height: 1.02; letter-spacing: -.045em; margin: 0 0 1.6rem; }
+.hero-copy > p { font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.75; margin-bottom: 1rem; }
+.hero-links { margin-top: 1.8rem; color: var(--portfolio-walnut); }
+.hero-links a { color: var(--portfolio-green); text-decoration-thickness: .08em; text-underline-offset: .22em; }
+.hero-photo { padding-top: 2rem; }
+.portrait-placeholder { aspect-ratio: 4 / 5; display: grid; place-items: center; background: var(--portfolio-photo); border-radius: 48% 48% 4px 4px / 34% 34% 4px 4px; color: var(--portfolio-green); border: 1px solid var(--portfolio-line); }
+.portrait-placeholder p { margin: 0; font-size: .9rem; }
+/* Real portraits use the same frame as the placeholder, with adjustable crop. */
+.hero-photo .quarto-figure, .hero-photo figure, .hero-photo p:has(img) { margin: 0; }
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 35%;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 48% 48% 4px 4px / 34% 34% 4px 4px;
+}
+.work-section { padding: 1.8rem 0 0; border-top: 2px solid var(--portfolio-line); }
+.work-section h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); border-bottom: 0; margin: 0 0 1.8rem; }
+.work-row { display: grid; grid-template-columns: minmax(7rem, .6fr) minmax(0, 2fr); gap: 2rem; padding: 1.6rem 0; border-top: 2px solid var(--portfolio-line); }
+.work-label { color: var(--portfolio-walnut); font-size: .88rem; padding-top: .35rem; }
+.work-copy { max-width: 39rem; }
+.work-copy h3 { font-size: 1.65rem; margin-top: 0; }
+.work-copy p { line-height: 1.7; }
+.portfolio-home a:focus-visible { outline: 2px solid var(--portfolio-green); outline-offset: 4px; }
+@media (max-width: 720px) {
+  .portfolio-home { padding-inline: .65rem; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 1.7rem; padding-top: 2.5rem; }
+  .hero-photo { padding-top: 0; max-width: 270px; width: 100%; }
+  .work-row { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+  .work-label p { margin: 0; }
+}
+
+/* Homepage margins: decorative greenery and editorial notes. */
+.home-main { min-width: 0; }
+.home-botanical { display: none; }
+.home-notes {
+  border-top: 2px solid var(--portfolio-line);
+  padding-top: 1.25rem;
+  margin-top: 1.5rem;
+  max-width: 34rem;
+}
+.home-notes h2 {
+  font-size: 1.25rem;
+  line-height: 1.25;
+  margin: 0 0 1.15rem;
+  padding: 0;
+  border: 0;
+}
+.margin-entry { margin: 0 0 1.4rem; font-size: .92rem; line-height: 1.65; }
+.margin-entry p { margin: 0 0 .45rem; }
+.margin-entry strong { color: var(--portfolio-walnut); font-size: .8rem; font-weight: 600; }
+.margin-entry a { color: var(--portfolio-green); text-underline-offset: .18em; }
+
+/* Homepage uses page-layout: custom in index.qmd, so the outer grid can use the full viewport. */
+@media (min-width: 1450px) {
+  .portfolio-home {
+    max-width: 1540px;
+    display: grid;
+    grid-template-columns: minmax(0, 110px) minmax(0, 1060px) minmax(0, 180px);
+    column-gap: clamp(1.5rem, 2vw, 2.25rem);
+    justify-content: center;
+    align-items: start;
+  }
+  .home-botanical { display: block; padding-top: clamp(8rem, 10vw, 10.5rem); }
+  .botanical-vine { width: 100%; height: auto; display: block; color: var(--portfolio-green); opacity: .58; }
+  .home-notes {
+    margin-top: clamp(12rem, 15vw, 15rem);
+    padding: .15rem 0 0 1rem;
+    border-top: 0;
+    border-left: 2px solid var(--portfolio-line);
+  }
+  .home-notes h2 { font-size: 1.15rem; }
+}
+
+
+/* v0.5: local, theme-aware polish; no changes to the homepage grid. */
+.navbar-brand { font-weight: 650; letter-spacing: -.025em; }
+.navbar .navbar-nav .nav-link {
+  position: relative;
+  font-weight: 500;
+  letter-spacing: .005em;
+  transition: color 150ms ease;
+}
+.navbar .navbar-nav .nav-link:hover,
+.navbar .navbar-nav .nav-link.active,
+.navbar .navbar-nav .nav-link[aria-current="page"] { color: var(--portfolio-green); }
+@media (min-width: 992px) {
+  .navbar .navbar-nav .nav-link { margin-inline: .12rem; }
+  .navbar .navbar-nav .nav-link.active::after,
+  .navbar .navbar-nav .nav-link[aria-current="page"]::after {
+    content: ""; position: absolute; inset-inline: .5rem; bottom: .16rem;
+    height: 2px; border-radius: 1px; background: var(--portfolio-green);
+  }
+}
+@media (max-width: 991.98px) {
+  .navbar .navbar-nav .nav-link.active,
+  .navbar .navbar-nav .nav-link[aria-current="page"] {
+    text-decoration: underline; text-underline-offset: .3em;
+  }
+}
+/* Keep Quarto's control, event handlers, and keyboard behavior. */
+.navbar .quarto-color-scheme-toggle {
+  color: inherit;
+  border-radius: .4rem;
+  padding: .3rem;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+.navbar .quarto-color-scheme-toggle:hover {
+  color: var(--portfolio-green);
+  background-color: var(--portfolio-photo);
+}
+/* Mask the original Bootstrap icon only when the Quarto body mode is known.
+   currentColor keeps the replacement readable in either theme. */
+body.quarto-light .navbar .quarto-color-scheme-toggle .bi::before,
+body.quarto-dark .navbar .quarto-color-scheme-toggle .bi::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 1.15rem !important;
+  height: 1.15rem !important;
+  background: currentColor !important;
+  vertical-align: -.12em;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+body.quarto-light .navbar .quarto-color-scheme-toggle .bi::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.5 15.2A9 9 0 0 1 8.8 3.5 9.2 9.2 0 1 0 20.5 15.2Z' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+body.quarto-dark .navbar .quarto-color-scheme-toggle .bi::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4.1'/%3E%3Cpath d='M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.1 2.1m10 10 2.1 2.1m0-14.2-2.1 2.1m-10 10-2.1 2.1'/%3E%3C/svg%3E");
+}
+/* Refine type without downloading any additional fonts. */
+.hero h1 { font-weight: 600; letter-spacing: -.038em; }
+.work-section h2, .work-copy h3, .home-notes h2 { letter-spacing: -.025em; }
+.hero-copy > p { text-wrap: pretty; }
+/* Editorial caption: intentionally not a location or date. */
+.portrait-note {
+  color: var(--portfolio-walnut);
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: .84rem;
+  text-align: right;
+  margin-top: .6rem;
+  line-height: 1.4;
+}
+.portrait-note p { margin: 0; }
+/* Only content links; leave Quarto navigation/search internals alone. */
+main a:not(.anchorjs-link), .portfolio-home a:not(.anchorjs-link) {
+  text-decoration-thickness: .075em;
+  text-underline-offset: .2em;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+main a:not(.anchorjs-link):hover, .portfolio-home a:not(.anchorjs-link):hover {
+  color: var(--portfolio-green);
+  text-decoration-color: var(--portfolio-green);
+}
+.navbar a:focus-visible, .navbar button:focus-visible, main a:focus-visible {
+  outline: 2px solid var(--portfolio-green);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .navbar .nav-link, .navbar .quarto-color-scheme-toggle,
+  main a, .portfolio-home a { transition: none !important; }
+}

@@ -1,21 +1,39 @@
 project:
   type: website
+  output-dir: _site
+  resources:
+    - assets/favicon.svg
+  render:
+    - index.qmd
+    - research.qmd
+    - publications.qmd
+    - projects.qmd
+    - experience.qmd
+    - cv.qmd
 
 website:
   title: "Christian Preti"
+  favicon: assets/favicon.svg
+  site-url: https://cpreti123.github.io
+  search: true
   navbar:
     left:
       - href: index.qmd
         text: Home
-      - about.qmd
+      - research.qmd
+      - publications.qmd
+      - projects.qmd
+      - experience.qmd
+      - cv.qmd
+  page-footer:
+    left: "Christian Preti"
+    right: "Personal website"
 
 format:
   html:
     theme:
-      - cosmo
-      - brand
+      light: [default, light.scss]
+      dark: [darkly, dark.scss]
     css: styles.css
-    toc: true
-
-
-
+    toc: false
+    respect-user-color-scheme: true
